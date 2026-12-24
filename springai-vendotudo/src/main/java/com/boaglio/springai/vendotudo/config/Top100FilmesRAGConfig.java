@@ -53,13 +53,13 @@ public class Top100FilmesRAGConfig   {
                             .withPagesPerDocument(1) // 1 Document por pagina
                             .build());
 
-            var textSplitter = new TokenTextSplitter(
-                    10,  // chunkSize
-                    5,  // minChunkSizeChars
-                    3,    // minChunkLengthToEmbed
-                    10000, // maxNumChunks
-                    true  // keepSeparator
-            );
+            var textSplitter = TokenTextSplitter.builder()
+                    .withChunkSize(10)
+                    .withMinChunkSizeChars(5)
+                    .withMinChunkLengthToEmbed(3)
+                    .withMaxNumChunks(10000)
+                    .withKeepSeparator(true)
+                    .build();
 
             List<Document> rawDocuments = pdfReader.get();
             log.info("Páginas/Parágrafos extraídos: {}", rawDocuments.size());
